@@ -1,0 +1,19 @@
+{
+ "triangles": 218674,
+ "device": "OPTIX: NVIDIA GeForce RTX 3050 Laptop GPU",
+ "lampCandela": 4.429,
+ "lightmaps": {
+  "room": {
+   "file": "lm-room.webp",
+   "scale": 0.59197
+  },
+  "desk": {
+   "file": "lm-desk.webp",
+   "scale": 0.45325
+  }
+ },
+ "env": {
+  "file": "env.webp",
+  "scale": 4.0
+ }
+}

@@ -1,0 +1,8 @@
+<!doctype html><body style="margin:0;background:#000"><canvas id="c"></canvas><script type="module">
+import * as THREE from 'three'; import {createExterior} from '/src/exterior/index.ts';
+const r=new THREE.WebGLRenderer({canvas:c,antialias:true,preserveDrawingBuffer:true});r.toneMapping=THREE.AgXToneMapping;r.setSize(innerWidth,innerHeight);
+const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(+(new URLSearchParams(location.search).get('fov')||46),innerWidth/innerHeight,.01,100);
+cam.position.set(0,1.2,1.6);cam.lookAt(new URLSearchParams(location.search).get('c')?new THREE.Vector3(.5,1.6,-1.6):new THREE.Vector3(0,1.0,-1.6));
+const q=new URLSearchParams(location.search);if(q.get('plate')){r.toneMapping=THREE.LinearToneMapping;r.toneMappingExposure=.35;cam.fov=2*Math.atan(.56)*180/Math.PI;cam.aspect=.78/.56;cam.updateProjectionMatrix();cam.lookAt(new THREE.Vector3(.5,1.6,-1.6))}const e=createExterior(r,s,'high');for(let i=0;i<60;i++){e.update(.05,cam)}r.render(s,cam);
+const gl=r.getContext();document.title='done '+gl.getError();window.info=gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL);
+</script>

@@ -1,0 +1,84 @@
+.drawn { display: block; width: 100%; height: auto; }
+.back-links { margin-bottom: 1.1rem; }
+.not-here { margin-bottom: 1.25rem; }
+
+/* ---------- playlist ---------- */
+.pl-head { display: grid; grid-template-columns: minmax(8rem, 13.5rem) 1fr; gap: 1.5rem clamp(1.25rem, 2.4vw, 2rem); align-items: end; margin-bottom: 1.75rem; }
+.pl-cover { width: 100%; }
+.pl-name { font-size: var(--t-4); font-weight: 560; line-height: 1.1; letter-spacing: -0.012em; }
+.pl-desc { margin-top: 0.6rem; max-width: 26em; }
+.pl-link { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; margin-top: 0.9rem; }
+.tracks li {
+  display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) auto; column-gap: 0.75rem; align-items: center;
+  min-height: 4.1rem; padding: 0.55rem 0; border-top: 1px solid var(--rule);
+}
+.tracks li:last-child { border-bottom: 1px solid var(--rule); }
+.track-n { grid-row: 1 / span 2; color: var(--quiet); font-weight: 560; font-variant-numeric: tabular-nums; text-align: right; padding-right: 0.35rem; }
+.track-name { grid-column: 2; align-self: end; font-weight: 640; line-height: 1.3; }
+.track-name:nth-last-child(1), .track-name:nth-last-child(2):not(:has(+ .track-by)) { grid-row: 1 / span 2; align-self: center; }
+.track-by { grid-column: 2; align-self: start; color: var(--quiet); font-size: var(--t-1); line-height: 1.35; }
+.find { grid-column: 3; grid-row: 1 / span 2; white-space: nowrap; }
+
+/* ---------- albums and manga ---------- */
+.pick-list li { display: flex; align-items: center; gap: 1rem; border-top: 1px solid var(--rule); }
+.pick-list li:last-child { border-bottom: 1px solid var(--rule); }
+.pick-list a { flex: 1; display: grid; grid-template-columns: 4.5rem 1fr; column-gap: 1.1rem; padding: 0.6rem 0;  }
+.pick-list .thumb-art { grid-row: 1 / span 2; width: 4.5rem; height: 4.5rem; border-radius: 2px; }
+.pick-name { align-self: end; font-size: 1.3125rem; font-weight: 560; line-height: 1.15; transition: color 0.16s; }
+.pick-by { align-self: start; margin-top: 0.15rem; color: var(--quiet); font-size: var(--t-1); }
+
+.album-by { font-size: var(--t-3); line-height: 1.35; }
+.handle { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; margin-top: 1.4rem; }
+.shelf-page .note { margin-top: 1.6rem; max-width: 32em; font-size: var(--t-3); line-height: 1.42; }
+.shelf-page .facts { margin-top: 1.4rem; }
+.shelf-page .facts.one { grid-template-columns: 1fr; gap: 0.7rem; }
+.shelf-page h2 { font-size: var(--t-2); margin-bottom: 0.35rem; }
+.from-list, .sleeve-tracks, .rest-of-shelf { margin-top: 1.9rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.sleeve-tracks li { padding: 0.18rem 0; }
+.is-favourite { font-weight: 700; }
+
+/* the drawn sleeve, used when there is no live cabin */
+.sleeve-figure { position: relative; width: min(100%, 23rem); margin-top: 1.4rem; }
+.sleeve-figure.is-record { width: min(66%, 23rem); }
+.sleeve-face { position: relative; box-shadow: 0 2px 4px rgb(29 26 21 / 0.4), 0 14px 26px -10px rgb(29 26 21 / 0.5); }
+.disc {
+  position: absolute; left: 52%; top: 2%; width: 96%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+  background: #0c0c0d; overflow: hidden;
+  transition: transform 0.35s var(--ease);
+}
+.disc > * { grid-area: 1 / 1; }
+.disc-face { width: 100%; }
+.disc::after { content: ''; grid-area: 1 / 1; width: 100%; height: 100%; background: repeating-radial-gradient(circle, rgb(255 255 255 / 0.07) 0 1px, rgb(0 0 0 / 0.16) 1px 3px); }
+.disc-label { width: 33%; border-radius: 50%; z-index: 1; }
+
+.pick-vinyl { display: flex; align-items: center; gap: 0.45rem; }
+.pick-vinyl i { width: 0.8rem; height: 0.8rem; flex: none; border-radius: 50%; border: 1px solid rgb(239 231 214 / 0.5); }
+
+.volume-top { display: grid; grid-template-columns: minmax(7rem, 11.5rem) 1fr; gap: 1.5rem; align-items: start; }
+/* the spine is narrow: it stands in the middle of the space the covers take, so nothing jumps */
+.volume-figure { display: flex; justify-content: center; }
+.volume-figure .drawn { width: auto; height: 100%; }
+.volume .handle .quiet { align-self: center; }
+.volume-cover { box-shadow: 0 1px 3px rgb(29 26 21 / 0.5); }
+.spine-list { display: grid; }
+.spine-list a { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); column-gap: 0.9rem; min-height: 3.4rem; padding: 0.45rem 0; border-top: 1px solid var(--rule);  }
+.spine-list .pick-name { font-size: var(--t-2); }
+.spine-chip { grid-row: 1 / span 2; justify-self: center; align-self: stretch; }
+.spine-list a[aria-current] .pick-name { font-weight: 800; }
+.spine-list a[aria-current] .pick-by::after { content: ', shown above'; }
+
+@media (max-width: 899.98px) {
+  .pl-head { grid-template-columns: 6.5rem 1fr; align-items: center; margin-bottom: 1.1rem; }
+  .pl-desc { font-size: var(--t-1); }
+  .shelf-page .note { font-size: var(--t-2); margin-top: 1.1rem; }
+  .handle { margin-top: 0.9rem; }
+  .volume-top { grid-template-columns: 6.5rem 1fr; gap: 1.1rem; }
+}
+@media (max-width: 420px) {
+  .tracks li { grid-template-columns: 1.7rem minmax(0, 1fr) auto; column-gap: 0.55rem; }
+  .find { padding-inline: 0.7rem; }
+}
+@media (prefers-reduced-motion: reduce) { .disc { transition: none; } }
+
+/* the telescope's own control, above the list it belongs to */
+.pl-webb { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin: 0 0 1.25rem; }

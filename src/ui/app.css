@@ -1,0 +1,94 @@
+.shell { position: relative; z-index: 1; }
+
+/* ---------- still picture ---------- */
+.backdrop { position: fixed; inset: 0; z-index: 0; background: var(--void); overflow: hidden; pointer-events: none; }
+.backdrop img { width: 100%; height: 100%; object-fit: cover; }
+.backdrop.leaving { opacity: 0; transition: opacity 0.6s ease; }
+.backdrop .near { position: absolute; left: 0; top: 0; max-width: none; object-fit: fill; }
+
+/* ---------- the way back ---------- */
+.top { position: fixed; z-index: 21; top: 0; left: 0; height: 4.35rem; padding: 1.1rem 0 0 var(--edge); pointer-events: none; }
+.top > * { pointer-events: auto; }
+.back { padding-left: 0.95rem; box-shadow: 0 2px 18px rgb(0 0 0 / 0.55); }
+.skip { position: absolute; left: var(--edge); top: 1.1rem; z-index: 2; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.1rem; border-radius: 1.5rem; background: var(--ivory); color: #000; font-weight: 600; white-space: nowrap; }
+.skip:not(:focus) { width: 1px; height: 1px; min-height: 0; overflow: hidden; clip-path: inset(50%); padding: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .back { animation: back-in 0.4s var(--ease) var(--enter, 0s) backwards; }
+  @keyframes back-in { from { opacity: 0; transform: translateX(-14px); } }
+}
+
+/* ---------- the menu's corner ---------- */
+.corner { position: fixed; z-index: 21; top: 1.1rem; right: var(--corner-r); display: flex; gap: 0.6rem; }
+.corner .btn { background: rgb(0 0 0 / 0.62); }
+
+/* ---------- opening screen and cabin ---------- */
+.hero { position: fixed; z-index: 5; left: var(--edge); top: 2rem; width: min(34vw, 40rem); pointer-events: none; text-shadow: 0 0 2px #000, 0 0 18px #000; }
+.hero h1 { font-size: clamp(3rem, 6.4vw, 7rem); line-height: 0.92; }
+.hero-role { margin-top: 0.8rem; font-size: clamp(1.3125rem, 1.7vw, 1.75rem); font-weight: 500; line-height: 1.2; }
+.hero-line { margin-top: 0.45rem; max-width: 24em; font-size: var(--t-2); line-height: 1.4; }
+.hero-go { margin-top: 1.35rem; }
+/* without the live cabin there are no names over the desk, so they stand here */
+.hero-links { display: flex; flex-wrap: wrap; gap: 0 1.6rem; max-width: 30rem; margin-top: 1rem; pointer-events: auto; }
+.hero-go > * { pointer-events: auto; }
+.hero.outside { transition: opacity 0.35s ease; }
+.hero.outside.away { opacity: 0; }
+.warp-flash { position: fixed; inset: 0; z-index: 4; opacity: 0; visibility: hidden; pointer-events: none; background: radial-gradient(circle at 50% 50%, #fff6e4 0%, #ffe0ac 38%, #f3a552 100%); }
+
+.cabin-status { position: fixed; z-index: 6; left: var(--edge); bottom: 1rem; display: flex; align-items: center; gap: 1rem; font-size: var(--t-0); text-shadow: 0 0 2px #000, 0 0 12px #000; }
+
+/* ---------- menu: the same circle, over whatever is open ---------- */
+.menu { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: none; color: var(--ivory); }
+.menu::backdrop { background: rgb(0 0 0 / 0.55); }
+.menu .horizon { z-index: 0; }
+.menu-in { position: absolute; z-index: 1; inset: 0 0 0 auto; width: var(--panel-w); overflow: auto; overscroll-behavior: contain; padding: 1.1rem clamp(1.25rem, 2.6vw, 2.5rem) calc(1.5rem + var(--safe-b)) calc(var(--bow) + clamp(1.1rem, 1.9vw, 1.9rem)); }
+.menu-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
+.menu-top h2 { font-size: var(--t-2); font-weight: 500; color: var(--ivory-quiet); outline: none; }
+.menu-list a { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: 0.55rem 0; border-top: 1px solid rgb(239 231 214 / 0.18); font-size: var(--t-1); line-height: 1.2; }
+.menu-list .quiet { text-align: right; }
+.menu-name { font: 900 clamp(1.625rem, 3.6vh, 2.125rem)/1 var(--dots); font-variation-settings: 'ROND' 100; letter-spacing: -0.045em; -webkit-text-stroke: 0.014em currentColor; transition: transform 0.25s var(--ease), color 0.16s; }
+.menu-list a:hover .menu-name { color: var(--amber); transform: translateX(0.35rem); }
+.menu-list [aria-current]::before { content: ''; position: absolute; left: -1.1rem; top: calc(50% - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--here); }
+.menu-view { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.4rem; padding-top: 1.1rem; border-top: 1px solid rgb(239 231 214 / 0.18); }
+.menu-view p { flex-basis: 100%; max-width: 30em; font-size: var(--t-0); }
+@media (prefers-reduced-motion: no-preference) {
+  .menu[open] .horizon { animation: menu-disc 0.42s var(--ease); }
+  .menu[open] .menu-in { animation: words 0.36s var(--ease) 0.1s backwards; }
+  .menu[open]::backdrop { animation: menu-dim 0.3s ease; }
+  @keyframes menu-disc { from { transform: translate3d(calc(var(--ox) + var(--panel-w)), var(--oy), 0); } }
+  @keyframes menu-dim { from { opacity: 0; } }
+}
+
+/* ---------- phones and tablets ---------- */
+@media (max-width: 899.98px) {
+  .top { height: calc(3.9rem + env(safe-area-inset-top, 0px)); padding-top: calc(0.7rem + env(safe-area-inset-top, 0px)); }
+  .skip { top: 0.7rem; }
+  .corner { top: calc(0.7rem + env(safe-area-inset-top, 0px)); }
+
+  .hero { top: calc(1.5rem + env(safe-area-inset-top, 0px)); right: var(--edge); bottom: calc(var(--safe-b) + 1.25rem); width: auto; display: flex; flex-direction: column; justify-content: space-between; }
+  .hero h1 { font-size: clamp(2.5rem, 14.6vw, 6rem); }
+  .hero-role { margin-top: 0.5rem; }
+  .hero-line { max-width: 21em; font-size: var(--t-1); }
+  .hero-go { margin: 0; text-shadow: none; }
+
+  .cabin-status { bottom: calc(var(--safe-b) + 0.9rem); }
+  .cabin-status.in-panel { display: none; }
+
+  .menu { --oy: calc(6vh + var(--R)); }
+  .menu-in { inset: 6vh 0 0 0; width: auto; padding: calc(var(--bow) * 0.6 + 0.4rem) var(--pad) calc(1rem + var(--safe-b)); }
+}
+@media (max-width: 899.98px) and (prefers-reduced-motion: no-preference) {
+  @keyframes menu-disc { from { transform: translate3d(var(--ox), calc(var(--oy) + 60vh), 0); } }
+}
+@media (max-width: 899.98px) and (max-height: 480px) and (orientation: landscape) {
+  .hero-line { display: none; }
+  .hero { top: 1rem; }
+  .hero h1 { font-size: 2.25rem; }
+  .menu { --oy: 50vh; }
+  .menu-in { inset: 0 0 0 auto; width: var(--panel-w); padding: 0.75rem var(--pad) 1rem calc(var(--bow) + 1rem); }
+}
+@media (min-width: 900px) and (max-height: 760px) {
+  .hero { top: 1.5rem; }
+  .hero h1 { font-size: clamp(2.5rem, 4.8vw, 4.5rem); }
+  .hero-role { margin-top: 0.5rem; }
+  .hero-go { margin-top: 0.8rem; }
+}

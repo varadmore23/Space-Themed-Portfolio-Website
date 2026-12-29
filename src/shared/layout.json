@@ -1,0 +1,21 @@
+{
+  "_doc": "Metres. x right, y up, z toward the viewer (three.js axes). Read by pipeline/*.py and src/*. Owner: scene agent. pos = centre of the object's footprint on its supporting surface.",
+  "eye": [0, 1.2, 1.6],
+  "deskTopY": 0.74,
+  "window": { "center": [0.38, 1.5, -1.6], "radius": 1.02 },
+  "objects": {
+    "finder":    { "pos": [-0.30, 0.74, -0.38], "size": [0.36, 0.44, 0.30], "ringCenter": [-0.30, 0.98, -0.38], "ringRadius": 0.17 },
+    "lamp":      { "pos": [-0.62, 0.74, -0.62], "headRest": [-0.50, 1.35, -0.28] },
+    "webb":      { "pos": [0.14, 0.74, -0.62], "size": [0.34, 0.36, 0.24] },
+    "turntable": { "pos": [0.80, 0.74, -0.30], "size": [0.44, 0.13, 0.36], "platterCenter": [0.76, 0.855, -0.30], "platterRadius": 0.152 },
+    "crate":     { "pos": [1.34, 0.74, -0.50], "size": [0.36, 0.30, 0.42] },
+    "shelf":     { "pos": [-1.30, 0.74, -0.62], "size": [0.58, 0.27, 0.20] },
+    "cabinet":   { "pos": [-0.84, 0.74, -0.16], "size": [0.30, 0.16, 0.26] },
+    "badge":     { "pos": [-0.84, 0.90, -0.12], "size": [0.07, 0.11, 0.01] },
+    "log":       { "pos": [-0.02, 0.74, 0.10], "size": [0.42, 0.03, 0.28] },
+    "chart":     { "pos": [-0.46, 0.742, 0.12], "size": [0.34, 0.002, 0.24] },
+    "console":   { "pos": [0.46, 0.74, 0.02], "size": [0.28, 0.09, 0.20] },
+    "leaningSleeve": { "pos": [0.47, 0.74, -0.13], "size": [0.315, 0.315, 0.004] },
+    "tray":      { "pos": [0.91, 0.74, 0.055], "size": [0.50, 0.012, 0.21], "turn": -0.14 }
+  }
+}

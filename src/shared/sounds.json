@@ -1,0 +1,259 @@
+{
+  "sounds": {
+    "key": {
+      "prompt": "Close-up recording of one press and release of a heavy mechanical push button on an old metal radio console, dry, solid click, no reverb, no beep",
+      "seconds": 0.6,
+      "takes": 3,
+      "gain": 0.8,
+      "loop": false,
+      "files": [
+        "key-1.mp3",
+        "key-2.mp3"
+      ]
+    },
+    "switch": {
+      "prompt": "Loud metal toggle switch snapping on, sharp mechanical click, close-mic",
+      "seconds": 0.5,
+      "takes": 1,
+      "gain": 0.5,
+      "loop": false,
+      "files": [
+        "switch-1.mp3"
+      ]
+    },
+    "page": {
+      "prompt": "Close-up of one thick paper page turned in a hardback logbook, dry paper rustle, quiet room",
+      "seconds": 1.1,
+      "takes": 3,
+      "gain": 0.8,
+      "loop": false,
+      "files": [
+        "page-1.mp3",
+        "page-2.mp3"
+      ]
+    },
+    "bookOpen": {
+      "prompt": "Hardback cloth-bound book cover opened and laid flat on a wooden desk, soft creak and thump, close-up",
+      "seconds": 1.4,
+      "takes": 1,
+      "gain": 0.8,
+      "loop": false,
+      "files": [
+        "bookOpen-1.mp3"
+      ]
+    },
+    "bookClose": {
+      "prompt": "Hardback book closed gently on a wooden desk, soft thud with a breath of paper, close-up",
+      "seconds": 0.9,
+      "takes": 1,
+      "gain": 0.8,
+      "loop": false,
+      "files": [
+        "bookClose-1.mp3"
+      ]
+    },
+    "drawerOpen": {
+      "prompt": "Small metal equipment drawer sliding open on steel runners with tools rattling slightly, close-up",
+      "seconds": 1.2,
+      "takes": 1,
+      "gain": 0.7,
+      "loop": false,
+      "files": [
+        "drawerOpen-1.mp3"
+      ]
+    },
+    "drawerClose": {
+      "prompt": "Small metal equipment drawer sliding shut on steel runners and latching, close-up",
+      "seconds": 1.0,
+      "takes": 1,
+      "gain": 0.7,
+      "loop": false,
+      "files": [
+        "drawerClose-1.mp3"
+      ]
+    },
+    "card": {
+      "prompt": "Stiff plastic ID card on a metal clip being turned over in the hand, small click and tick, close-up",
+      "seconds": 0.7,
+      "takes": 2,
+      "gain": 0.7,
+      "loop": false,
+      "files": [
+        "card-1.mp3"
+      ]
+    },
+    "mangaOut": {
+      "prompt": "One paperback book pulled out of a tightly packed bookshelf, paper sliding on paper, close-up",
+      "seconds": 0.9,
+      "takes": 2,
+      "gain": 0.8,
+      "loop": false,
+      "files": [
+        "mangaOut-1.mp3"
+      ]
+    },
+    "mangaIn": {
+      "prompt": "One paperback book pushed back into a packed bookshelf, soft tap against wood, close-up",
+      "seconds": 0.8,
+      "takes": 1,
+      "gain": 0.7,
+      "loop": false,
+      "files": [
+        "mangaIn-1.mp3"
+      ]
+    },
+    "mangaPeek": {
+      "prompt": "Fingertip gently tilting one paperback out of a bookshelf, very short soft paper slide, close-mic",
+      "seconds": 0.6,
+      "takes": 2,
+      "gain": 0.5,
+      "files": [
+        "mangaPeek-1.mp3",
+        "mangaPeek-2.mp3"
+      ]
+    },
+    "paperback": {
+      "prompt": "Paperback book turned over in the hands, soft paper handling, close-up",
+      "seconds": 0.7,
+      "takes": 2,
+      "gain": 0.6,
+      "loop": false,
+      "files": [
+        "paperback-1.mp3",
+        "paperback-2.mp3"
+      ]
+    },
+    "sleeve": {
+      "prompt": "Vinyl record sleeve lifted out of a wooden crate full of records, cardboard sliding, close-up",
+      "seconds": 0.9,
+      "takes": 2,
+      "gain": 0.8,
+      "loop": false,
+      "files": [
+        "sleeve-1.mp3"
+      ]
+    },
+    "record": {
+      "prompt": "Vinyl record sliding out of its paper inner sleeve, close-up",
+      "seconds": 1.2,
+      "takes": 1,
+      "gain": 0.8,
+      "loop": false,
+      "files": [
+        "record-1.mp3"
+      ]
+    },
+    "ring": {
+      "prompt": "Heavy brass instrument ring rotating a few notches, fine precise ratchet clicks, close-up",
+      "seconds": 1.0,
+      "takes": 2,
+      "gain": 0.7,
+      "loop": false,
+      "files": [
+        "ring-1.mp3",
+        "ring-2.mp3"
+      ]
+    },
+    "unfold": {
+      "prompt": "Spacecraft solar array slowly deploying, one long smooth low mechanical glide, ending with a single soft solid latch, no beeps, no music",
+      "seconds": 8.5,
+      "takes": 1,
+      "gain": 0.7,
+      "loop": false,
+      "files": [
+        "unfold-1.mp3"
+      ],
+      "note": "One recording from release to latch, as long as DEPLOY in webb.ts."
+    },
+    "fold": {
+      "prompt": "Spacecraft solar array slowly deploying, one long smooth low mechanical glide, ending with a single soft solid latch, no beeps, no music",
+      "seconds": 8.5,
+      "takes": 1,
+      "gain": 0.6,
+      "note": "The last second and a half of unfold.",
+      "files": [
+        "fold-1.mp3"
+      ]
+    },
+    "clack": {
+      "prompt": "Billiard balls hitting each other once, loud sharp solid clack, dry, close-mic",
+      "seconds": 0.5,
+      "takes": 1,
+      "gain": 0.8,
+      "loop": false,
+      "files": [
+        "clack-1.mp3"
+      ]
+    },
+    "gyro": {
+      "prompt": "Heavy metal gyroscope flicked and spinning freely on fine bearings, smooth whirr slowly fading, close-up",
+      "seconds": 5.0,
+      "takes": 1,
+      "gain": 0.7,
+      "loop": false,
+      "files": [
+        "gyro-1.mp3"
+      ]
+    },
+    "marble": {
+      "prompt": "Glass marble rolling continuously around inside a smooth ceramic bowl, steady even rolling, warm and round, close-mic",
+      "seconds": 7,
+      "takes": 1,
+      "gain": 0.8,
+      "loop": false,
+      "files": [
+        "marble-1.mp3"
+      ],
+      "note": "Its speed and loudness follow the marble: FALL and the shape of the bowl in tray.ts have to match."
+    },
+    "marbleDrop": {
+      "prompt": "Glass marble dropping into a small wooden cup, one short clear knock, dry, close-mic",
+      "seconds": 1,
+      "takes": 1,
+      "gain": 0.6,
+      "files": [
+        "marbleDrop-1.mp3"
+      ]
+    },
+    "marbleSet": {
+      "prompt": "One glass marble rolling a short way on felt and tapping softly against another marble, close-up",
+      "seconds": 0.8,
+      "takes": 1,
+      "gain": 0.5,
+      "loop": false,
+      "files": [
+        "marbleSet-1.mp3"
+      ]
+    },
+    "paper": {
+      "prompt": "Large paper chart lifted from a desk, crisp paper sound, close-up",
+      "seconds": 0.9,
+      "takes": 1,
+      "gain": 0.7,
+      "loop": false,
+      "files": [
+        "paper-1.mp3"
+      ]
+    },
+    "warp": {
+      "prompt": "Spaceship accelerating into a hatch, deep airy whoosh with low rumble ending in a soft pressurised thud, cinematic, no music",
+      "seconds": 4.0,
+      "takes": 1,
+      "gain": 1,
+      "loop": false,
+      "files": [
+        "warp-1.mp3"
+      ]
+    },
+    "cabin": {
+      "prompt": "Quiet interior of a small spacecraft, low steady ventilation hum, very faint electronics, seamless loop, no beeps, no voices",
+      "seconds": 12.0,
+      "takes": 1,
+      "gain": 0.12,
+      "loop": true,
+      "files": [
+        "cabin-1.mp3"
+      ]
+    }
+  }
+}

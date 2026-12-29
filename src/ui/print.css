@@ -1,0 +1,20 @@
+@media print {
+  @page { margin: 16mm 15mm; }
+  html, body { background: #fff !important; }
+  #stage, .backdrop, .horizon, .top, .corner, .cabin-status, .menu, .hotspots, .cv-actions, .crumbs, .dots, .sample-tag, .turn, .about-actions, .copy { display: none !important; }
+  .shell, .panel, .panel.long, .panel-in { position: static !important; width: auto !important; height: auto !important; overflow: visible !important; background: #fff !important; color: #000 !important; box-shadow: none !important; animation: none !important; clip-path: none !important; mask-image: none !important; margin: 0 !important; }
+  .panel { --quiet: #333; --rule: #999; }
+  .panel-in { padding: 0 !important; min-height: 0; }
+  body { font-size: 10.5pt; line-height: 1.4; }
+  h1 { font-size: 24pt !important; }
+  h2 { font-size: 12.5pt; break-after: avoid; }
+  h3 { font-size: 11pt; break-after: avoid; }
+  p, li { orphans: 3; widows: 3; }
+  .cv-role { font-size: 12pt; }
+  .cv-part { margin-top: 6mm; padding-top: 2mm; border-top: 1pt solid #000; }
+  .cv-row { display: grid !important; grid-template-columns: 34mm 1fr; padding: 1.5mm 0; break-inside: avoid; }
+  .panel a { color: #000; text-decoration: none; }
+  .link::before { display: none; }
+  .cv .panel-head { display: none; }
+  figure { break-inside: avoid; }
+}

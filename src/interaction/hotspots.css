@@ -1,0 +1,53 @@
+.hotspots { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.hotspots[hidden] { display: none; }
+
+/* the link itself is a point on the object; the name floats beside it on a thin stem */
+.hotspot { position: absolute; left: 0; top: 0; width: 0; height: 0; color: var(--ivory); touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: opacity 0.35s ease calc(0.12s + var(--n) * 0.045s); }
+.hotspot-stem { position: absolute; left: -0.5px; width: 1.5px; height: var(--stem); background: linear-gradient(var(--from), rgb(239 231 214 / 0.95), rgb(239 231 214 / 0.25)); transform-origin: 50% var(--origin); transition: transform 0.35s var(--ease), background-color 0.2s; }
+.hotspot { --stem: 1.5rem; --from: to bottom; --origin: 100%; }
+.hotspot-label {
+  position: absolute; left: 0; display: grid; justify-items: center; min-height: 2.75rem; padding: 0 0.7rem; align-content: center;
+  white-space: nowrap; pointer-events: auto; cursor: pointer; transform: translateX(-50%); transition: translate 0.35s var(--ease);
+}
+/* whatever the live picture puts behind a name, it carries its own shade */
+.hotspot-label::before { content: ''; position: absolute; z-index: -1; inset: -0.9rem -1.6rem; background: radial-gradient(closest-side, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.62) 45%, rgb(0 0 0 / 0.22) 75%, transparent); }
+.hotspot-name { font: 900 1.875rem/1 var(--dots); font-variation-settings: 'ROND' 100; letter-spacing: -0.045em; transition: color 0.2s; }
+.hotspot-note { position: absolute; left: 50%; padding: 0.15rem 0.6rem; border-radius: 1rem; background: rgb(0 0 0 / 0.72); font-size: var(--t-0); line-height: 1.3; opacity: 0; transform: translate(-50%, 0.4rem); transition: opacity 0.2s, transform 0.35s var(--ease); }
+
+.hotspot[data-side='above'] .hotspot-stem { bottom: 0; }
+.hotspot[data-side='above'] .hotspot-label { bottom: calc(var(--stem) - 0.5rem); }
+.hotspot[data-side='above'] .hotspot-note { bottom: calc(100% - 0.55rem); }
+.hotspot[data-side='below'] { --from: to top; --origin: 0%; --stem: 1.1rem; }
+.hotspot[data-side='below'] .hotspot-stem { top: 0; }
+.hotspot[data-side='below'] .hotspot-label { top: calc(var(--stem) - 0.5rem); }
+.hotspot[data-side='below'] .hotspot-note { top: calc(100% - 0.55rem); transform: translate(-50%, -0.4rem); }
+
+.hotspot[data-lit] { z-index: 1; }
+.hotspot[data-lit] .hotspot-name { color: var(--amber); }
+.hotspot[data-lit] .hotspot-note { opacity: 1; transform: translate(-50%, 0); }
+.hotspot[data-lit] .hotspot-stem { transform: scaleY(1.35); }
+.hotspot[data-lit][data-side='above'] .hotspot-label { translate: 0 -0.5rem; }
+.hotspot[data-lit][data-side='below'] .hotspot-label { translate: 0 0.35rem; }
+.hotspot:active .hotspot-name { color: var(--ivory); }
+.hotspot:focus-visible { outline: none; z-index: 2; }
+.hotspot:focus-visible .hotspot-label { outline: 2px solid var(--cold); outline-offset: 0; border-radius: 0.5rem; }
+
+/* behind something or off screen: still in the tab order, not in the way */
+.hotspots .hotspot[data-away], .hotspots[data-moving] .hotspot { opacity: 0; transition: opacity 0.12s; }
+.hotspots .hotspot[data-away] .hotspot-label, .hotspots[data-moving] .hotspot-label { pointer-events: none; }
+.hotspots .hotspot[data-away]:focus-visible { opacity: 1; }
+
+/* the names drift a little, each in its own time, as things do without weight */
+@media (prefers-reduced-motion: no-preference) {
+  .hotspot-name { animation: drift 4.6s ease-in-out calc(var(--n) * -1.3s) infinite alternate; }
+  @keyframes drift { from { transform: translateY(-2.5px); } to { transform: translateY(2.5px); } }
+}
+@media (max-width: 899.98px) { .hotspot-name { font-size: 1.75rem; } }
+/* short screens put the objects close together: neighbours hang at different heights */
+@media (max-height: 520px) {
+  .hotspot-name { font-size: 1.5rem; }
+  .hotspot[data-station='about'], .hotspot[data-station='projects'] { --stem: 2.9rem; }
+  .hotspot[data-station='playlist'], .hotspot[data-station='log'] { --stem: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .hotspot, .hotspot * { transition: none !important; } }
+@media (forced-colors: active) { .hotspot-label { border: 1px solid LinkText; } }

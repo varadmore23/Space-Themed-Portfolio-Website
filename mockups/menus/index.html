@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu mockups</title>
+<style>
+@font-face { font-family: Doto; src: url(fonts/doto-latin-full-normal.woff2); font-weight: 100 900; }
+@font-face { font-family: Host; src: url(fonts/host-grotesk-latin-wght-normal.woff2); font-weight: 300 800; }
+:root { --ivory: #efe7d6; --quiet: #a9a294; --line: rgb(239 231 214 / 0.2); --red: #ff4330; --amber: #f3a552; --bar: 44px; --ease: cubic-bezier(0.2, 0.75, 0.2, 1); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #000; overflow: hidden; }
+body { font: 400 17px/1.5 Host, sans-serif; color: var(--ivory); -webkit-font-smoothing: antialiased; }
+ul, ol { list-style: none; } a { color: inherit; } button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; } img { display: block; }
+:focus-visible { outline: 2px solid #a9bdcb; outline-offset: 3px; }
+h1, .dots-type { font: 900 58px/0.94 Doto, monospace; font-variation-settings: 'ROND' 100; letter-spacing: -0.045em; word-spacing: -0.22em; -webkit-text-stroke: 0.014em currentColor; text-wrap: balance; }
+
+/* the chooser: not part of any design */
+#chooser { position: fixed; z-index: 99; inset: 0 0 auto; height: var(--bar); display: flex; align-items: center; gap: 4px; padding: 0 12px; background: #2a2d31; color: #fff; font-size: 14px; }
+#chooser button { height: 32px; padding: 0 14px; border-radius: 4px; } #chooser button:hover { background: #41464c; } #chooser button[aria-pressed=true] { background: #fff; color: #111; font-weight: 600; }
+#chooser span { margin-left: 12px; opacity: 0.75; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #chooser .sp { flex: 1; }
+
+#stage { position: absolute; inset: var(--bar) 0 0; overflow: hidden; }
+.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left center; opacity: 0; transition: opacity 0.5s; }
+.bg.on { opacity: 1; }
+.hero { position: absolute; left: 40px; top: 44px; max-width: 400px; transition: opacity 0.3s; }
+.hero h1 { font-size: 92px; } .hero b { display: block; margin-top: 14px; font-size: 21px; font-weight: 600; } .hero p { margin-top: 6px; }
+.open .hero { opacity: 0; visibility: hidden; }
+.home { position: absolute; z-index: 6; left: 28px; top: 18px; display: none; gap: 8px; text-shadow: 0 0 3px #000, 0 0 16px #000; }
+.open .home { display: flex; } .home::before { content: ''; position: absolute; z-index: -1; left: -28px; top: -18px; width: 420px; height: 130px; background: radial-gradient(ellipse at 0 0, rgb(0 0 0 / 0.9) 30%, transparent 72%); } .home button, .hero .ship { min-height: 44px; padding: 0 12px; font-weight: 600; } .hero .ship { padding: 0; margin-top: 10px; text-decoration: underline; text-underline-offset: 0.35em; }
+.home button + button { color: var(--quiet); font-weight: 500; }
+
+/* ---------- one shell for every section ---------- */
+.page { position: absolute; z-index: 3; overflow: auto; scrollbar-width: thin; scrollbar-color: #444 transparent; visibility: hidden; opacity: 0; transition: opacity 0.25s; }
+.open .page { visibility: visible; opacity: 1; transition-delay: 0.22s; }
+.crumb { position: sticky; z-index: 2; top: 0; display: flex; justify-content: space-between; align-items: center; min-height: 72px; background: linear-gradient(#000 76%, transparent); font-weight: 550; }
+.crumb button { min-height: 44px; } .crumb button:hover, .row:hover b, .foot button:hover b, .cell:hover span { color: var(--amber); }
+.crumb i, .foot i { font-style: normal; }
+.pips { display: flex; flex-wrap: wrap; align-items: center; gap: 0; margin: 16px 0 0 -5px; } .pips button { width: 19px; height: 24px; display: grid; place-items: center; } .pips button::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--quiet); }
+.pips .seen::before { background: var(--ivory); border-color: var(--ivory); } .pips .now::before { background: var(--red); border-color: var(--red); width: 11px; height: 11px; } .pips span { margin-left: 10px; color: var(--quiet); font-size: 15px; }
+.lead { margin-top: 18px; font-size: 20px; line-height: 1.45; } .q { color: var(--quiet); }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 16px; } .facts dt { display: inline; color: var(--quiet); margin-right: 7px; } .facts dd { display: inline; font-weight: 550; }
+.acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; } .btn { min-height: 44px; padding: 0 18px; border: 1px solid var(--ivory); border-radius: 2px; font-weight: 600; } .btn.main { background: var(--ivory); color: #000; } .btn:hover { background: var(--amber); border-color: var(--amber); color: #000; } .btn[aria-pressed=true] { background: var(--ivory); color: #000; }
+.wide { width: 100%; margin-top: 28px; border-radius: 2px; } h2 { font-size: 21px; font-weight: 650; margin: 34px 0 8px; } h3 { font-size: 17px; font-weight: 650; margin-top: 16px; }
+.rows { margin-top: 26px; } .row { display: grid; grid-template-columns: 1fr auto; gap: 0 20px; width: 100%; text-align: left; padding: 15px 0; border-top: 1px solid var(--line); } .row b { font-size: 22px; font-weight: 640; line-height: 1.25; } .row span { grid-column: 1; color: var(--quiet); font-size: 16px; }
+.row i { font-style: normal; color: var(--quiet); }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 14px; margin-top: 26px; } .grid.three { grid-template-columns: repeat(3, 1fr); } .cell { text-align: left; font-size: 14.5px; line-height: 1.3; font-weight: 550; } .cell img { width: 100%; aspect-ratio: 1; object-fit: cover; margin-bottom: 8px; } .three .cell img { aspect-ratio: 0.7; }
+.cols { columns: 2; margin-top: 8px; } .cols li { padding: 3px 0; break-inside: avoid; }
+.big { font-size: 30px; font-weight: 600; letter-spacing: -0.01em; margin-top: 26px; } .num { display: grid; grid-template-columns: 34px 1fr; } .num span { grid-column: 2; } .num b { grid-column: 2; } .num i { grid-row: 1 / 3; padding-top: 3px; }
+.foot { display: flex; justify-content: space-between; gap: 20px; margin: 44px 0 40px; padding-top: 16px; border-top: 1px solid var(--line); } .foot button { text-align: left; min-height: 54px; } .foot button:last-child { text-align: right; margin-left: auto; } .foot i { display: block; color: var(--quiet); font-size: 15px; }
+
+/* ---------- menus: shared parts ---------- */
+.menu { position: absolute; z-index: 5; } .menu button { position: relative; white-space: nowrap; }
+.count { font: 900 21px/1 Doto; font-variation-settings: 'ROND' 100; color: var(--quiet); } .menu .now .count { color: var(--red); }
+.surface { position: absolute; z-index: 2; background: #000; } .bead, .barA, .phonebar, .all { display: none; }
+
+/* ---------- A: Event Horizon ---------- */
+.A .surface { width: 3000px; height: 3000px; margin: -1500px 0 0 -1500px; border-radius: 50%; left: 0; top: 0; opacity: 0; transform: translate(var(--hx), var(--hy)) scale(var(--hs)); box-shadow: 0 0 0 2px #ffe6bd, 0 0 34px 5px rgb(243 165 82 / 0.42), 0 0 130px 20px rgb(243 140 60 / 0.16); }
+.A.go .surface { transition: transform 0.75s cubic-bezier(0.45, 0, 0.15, 1), opacity 0.12s; } .A.open .surface { opacity: 1; transform: translate(var(--px), var(--py)) scale(1); }
+.page { padding-left: 6px; }
+.A .page { left: calc(100vw - 778px); right: 216px; top: 0; bottom: 0; padding-right: 20px; }
+.A .menu { right: 28px; top: 76px; width: 164px; } .A .menu button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 46px; padding-left: 24px; font-size: 18px; font-weight: 600; text-shadow: 0 0 3px #000, 0 0 14px #000; }
+.A .menu button::before { content: ''; position: absolute; left: 0; width: 13px; height: 1.5px; background: var(--ivory); opacity: 0.55; transition: width 0.2s; } .A .menu button:hover { color: var(--amber); } .A .menu button:hover::before { width: 18px; background: var(--amber); opacity: 1; }
+.A .menu .now::before { opacity: 0; } .A.open .bead { display: block; position: absolute; left: 0; top: 17px; width: 12px; height: 12px; border-radius: 50%; background: var(--red); transform: translateY(calc(var(--i) * 46px)); transition: transform 0.4s var(--ease); }
+
+/* ---------- B: Edge Keys ---------- */
+.B .surface { right: 0; top: 0; bottom: 0; width: 228px; border-left: 1px solid rgb(239 231 214 / 0.35); transition: width 0.5s var(--ease); } .B.open .surface { width: 868px; }
+.B .page { right: 252px; width: 580px; top: 0; bottom: 0; padding-right: 16px; }
+.B .menu { right: 14px; top: 14px; bottom: 14px; width: 200px; display: flex; flex-direction: column; gap: 9px; }
+.B .menu button { flex: 1; max-height: 92px; min-height: 48px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px 0 20px; font-size: 18px; font-weight: 620; border-radius: 5px; background: linear-gradient(#26241f, #191814); box-shadow: inset 0 1px 0 #47433a, inset 0 -3px 0 #0a0908, 0 0 0 1px #000; }
+.B .menu button:hover { background: linear-gradient(#35312a, #24211b); } .B .menu button.now, .B .menu button:active { background: #0f0e0c; box-shadow: inset 0 2px 5px #000, inset 0 0 0 1px #33302a; transform: translateY(1px); } .B .menu .now::before { content: ''; position: absolute; left: 7px; top: 24%; bottom: 24%; width: 4px; border-radius: 2px; background: var(--red); }
+
+/* ---------- C: Rail ---------- */
+.C .surface { right: 0; width: 760px; top: 0; bottom: 66px; border-left: 1px solid rgb(239 231 214 / 0.35); transform: translateY(100%); transition: transform 0.55s var(--ease); } .C.open .surface { transform: none; }
+.C .page { right: 36px; width: 660px; top: 0; bottom: 66px; padding-right: 18px; }
+.C .menu { inset: auto 0 0; height: 66px; display: flex; align-items: stretch; background: #000; padding: 0 28px; z-index: 6; }
+.C .menu::before { content: ''; position: absolute; z-index: -1; left: -6%; right: -6%; bottom: 0; height: 104px; background: #000; border-top: 1.5px solid #b9b2a4; border-radius: 50% 50% 0 0 / 38px 38px 0 0; transition: height 0.55s var(--ease), border-radius 0.55s var(--ease); } .C.open .menu::before { height: 66px; border-radius: 0; border-top-color: rgb(239 231 214 / 0.35); }
+.C .menu button { display: flex; align-items: center; gap: 9px; padding: 0 17px; font-size: 18px; font-weight: 600; } .C .menu button:hover { color: var(--amber); } .C .menu .now::before { content: ''; position: absolute; left: 17px; right: 17px; top: 0; height: 4px; background: var(--red); }
+.C .menu .ends { margin-left: auto; display: none; } .C.open.item .menu .ends { display: flex; } .C .foot { display: none; }
+.A .ends, .B .ends { display: none; }
+
+/* ---------- phone ---------- */
+@media (max-width: 640px) {
+  :root { --bar: 0px; } #chooser { display: none; } body { font-size: 16px; }
+  .hero { left: 20px; right: 20px; top: 26px; text-shadow: 0 0 3px #000, 0 0 12px #000, 0 0 24px #000; } .hero h1 { font-size: 66px; } h1 { font-size: 40px; } .hero b { font-size: 18px; }
+  .bg { inset: 0 0 auto; height: 100%; object-position: center; } .open .bg.wide-src { height: 44%; object-position: left center; } .home { left: 8px; top: 6px; }
+  .menu, .home button + button { display: none !important; }
+  .phonebar { display: flex; position: absolute; z-index: 8; inset: auto 0 0; height: 64px; background: #000; } .phonebar button { position: relative; flex: 1; font-weight: 600; font-size: 15.5px; } .phonebar .now::before { content: ''; position: absolute; left: 50%; top: 7px; width: 9px; height: 9px; margin-left: -4px; border-radius: 50%; background: var(--red); }
+  .A .page, .B .page, .C .page { left: 20px; right: 20px; width: auto; top: 40%; bottom: 64px; padding: 0 0 0 6px; margin-left: -6px; } .crumb { min-height: 54px; } .grid { grid-template-columns: repeat(3, 1fr); } .lead { font-size: 18px; }
+  .A .page { top: 43%; } .B .surface { width: 100% !important; top: 40%; bottom: 0; border-left: 0; border-top: 1px solid var(--line); transform: translateY(100%); transition: transform 0.45s var(--ease); } .B.open .surface { transform: none; }
+  .B .phonebar { gap: 7px; padding: 7px; } .B .phonebar button { border-radius: 5px; background: linear-gradient(#26241f, #191814); box-shadow: inset 0 1px 0 #47433a, inset 0 -3px 0 #0a0908; } .B .phonebar .now { background: #0f0e0c; box-shadow: inset 0 0 0 1px #33302a; } .B .phonebar .now::before, .C .phonebar .now::before { width: auto; left: 14px; right: 14px; margin: 0; height: 3px; border-radius: 2px; top: 5px; }
+  .C .surface { width: 100%; top: 40%; bottom: 64px; border-left: 0; border-top: 1px solid var(--line); transform: translateY(160%); } .C .phonebar { border-top: 1px solid #b9b2a4; } .C .foot { display: flex; }
+  .all.on { display: flex; position: absolute; z-index: 7; inset: 0 0 64px; background: #000; flex-direction: column; justify-content: center; padding: 0 24px; } .all button { display: flex; justify-content: space-between; align-items: center; min-height: 62px; border-bottom: 1px solid var(--line); text-align: left; } .all .dots-type { font-size: 36px; }
+}
+#phone { position: fixed; z-index: 50; inset: var(--bar) 0 0; background: #17191c; display: none; place-items: center; } #phone.on { display: grid; } #phone iframe { width: 390px; height: 844px; border: 10px solid #000; box-sizing: content-box; border-radius: 40px; transform: scale(var(--k)); }
+@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01s !important; transition-delay: 0s !important; } }
+</style>
+</head>
+<body>
+<div id="chooser" role="toolbar" aria-label="Choose a design"></div>
+<div id="stage"></div>
+<div id="phone"></div>
+<script src="data.js"></script>
+<script>
+const D = window.DATA, q = new URLSearchParams(location.search), $ = (s, r = document) => r.querySelector(s);
+const NAMES = { A: ['Event Horizon', 'Open a section and the black hole grows into the page. The menu never moves.'], B: ['Edge Keys', 'Menu and page are one cockpit screen, worked by keys on its edge.'], C: ['Rail', 'The curved lip of the desk is the menu, and pages rise out of it.'] };
+const MENU = [['projects', 'Projects', D.projects.length], ['resume', 'Résumé'], ['contact', 'Contact'], ['about', 'About'], ['experience', 'Experience'], ['albums', 'Albums', D.albums.length], ['manga', 'Manga', D.manga.length], ['playlist', 'Playlist', D.playlist.tracks.length]];
+const src = (p) => '/public' + p, esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const S = { v: q.get('v') || 'A', page: q.get('page') || null, item: q.has('item') ? +q.get('item') : null, side: 'Front', seen: new Set() };
+const phone = innerWidth <= 640, list = () => ({ projects: D.projects, albums: D.albums, manga: D.manga })[S.page];
+const go = (p, i = null) => `data-go="${p ?? ''}|${i ?? ''}"`;
+const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], when = (d) => { const [y, m] = d.split('-'); return m ? `${M[m - 1]} ${y}` : y; }, span = (e) => when(e.start) + (e.end ? ' to ' + when(e.end) : '');
+
+const pips = (l) => `<div class="pips">${l.map((x, i) => `<button ${go(S.page, i)} class="${i === S.item ? 'now' : S.seen.has(S.page + i) ? 'seen' : ''}" aria-label="${esc(x.title)}" title="${esc(x.title)}"></button>`).join('')}<span>${S.item === null ? l.length + ' in all' : `${S.item + 1} of ${l.length}`}</span></div>`;
+const facts = (o) => `<dl class="facts">${Object.entries(o).filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+const rows = (l) => `<div class="rows">${l.map((e) => `<div class="row"><b>${esc(e.title)}</b><i>${span(e)}</i><span>${esc(e.org)}${e.detail ? '. ' + esc(e.detail) : ''}</span></div>`).join('')}</div>`;
+const foot = (l) => { const n = l.length, a = (S.item + n - 1) % n, b = (S.item + 1) % n; return `<div class="foot"><button ${go(S.page, a)}><i>Previous</i><b>${esc(l[a].title)}</b></button><button ${go(S.page, b)}><i>Next</i><b>${esc(l[b].title)}</b></button></div>`; };
+
+const VIEW = {
+  projects: (p) => p ? `<h1>${esc(p.title)}</h1>${pips(D.projects)}<p class="lead">${esc(p.summary)}</p>${facts({ Role: p.role, Year: p.year })}<div class="acts">${p.liveUrl ? '<button class="btn main">Open the live site</button>' : ''}${p.sourceUrl ? '<button class="btn">View the source</button>' : ''}</div><img class="wide" src="${src(p.image.src)}" alt=""><h2>Problem</h2><p>${esc(p.problem)}</p><h2>Decisions</h2>${p.decisions.map((d) => `<h3>${esc(d.title)}</h3><p>${esc(d.body)}</p>`).join('')}${p.outcome ? `<h2>Outcome</h2><p>${esc(p.outcome)}</p>` : ''}<h2>Made with</h2><p>${esc(p.stack.join(', '))}</p>${foot(D.projects)}`
+    : `<h1>Projects</h1>${pips(D.projects)}<div class="rows">${D.projects.map((p, i) => `<button class="row" ${go('projects', i)}><b>${esc(p.title)}</b><i>${p.year}</i><span>${esc(p.summary)}</span></button>`).join('')}</div>`,
+  albums: (a) => a ? `<h1>${esc(a.title)}</h1>${pips(D.albums)}${facts({ By: a.artist, Year: a.year, Vinyl: a.pressing?.name })}<div class="acts">${['Front', 'Back', 'Record'].map((s) => `<button class="btn" data-side="${s}" aria-pressed="${S.side === s}">${s}</button>`).join('')}</div><h2>On the record</h2><ol class="cols">${a.tracks.map((t) => `<li>${esc(t)}</li>`).join('')}</ol>${foot(D.albums)}`
+    : `<h1>Albums</h1>${pips(D.albums)}<div class="grid">${D.albums.map((a, i) => `<button class="cell" ${go('albums', i)}><img src="${src(a.coverPath)}" alt="" loading="lazy"><span>${esc(a.title)}</span></button>`).join('')}</div>`,
+  manga: (m) => m ? `<h1>${esc(m.title)}</h1>${pips(D.manga)}${facts({ By: m.author, 'On the shelf': 'Volume ' + m.volume })}<p class="lead">${esc(m.note)}</p>${foot(D.manga)}`
+    : `<h1>Manga</h1>${pips(D.manga)}<div class="grid three">${D.manga.map((m, i) => `<button class="cell" ${go('manga', i)}><img src="${src(m.coverPath)}" alt=""><span>${esc(m.title)}</span></button>`).join('')}</div>`,
+  playlist: () => `<h1>Playlist</h1>${facts({ Name: D.playlist.title, Songs: D.playlist.tracks.length })}<div class="acts"><button class="btn main">View on Apple Music</button><button class="btn">Copy link</button><button class="btn">Fold telescope</button></div><div class="rows">${D.playlist.tracks.map((t, i) => `<div class="row num"><i>${i + 1}</i><b>${esc(t.title)}</b><span>${esc(t.artist)}</span></div>`).join('')}</div>`,
+  about: () => `<h1>About</h1><p class="lead">${esc(D.me.bio[0])}</p>${D.me.bio.slice(1).map((b) => `<p style="margin-top:12px">${esc(b)}</p>`).join('')}<div class="acts"><button class="btn main" ${go('resume')}>Read the résumé</button><button class="btn">Flip badge</button></div><div class="rows">${D.skills.map((s) => `<div class="row"><b>${esc(s.name)}</b><i>${s.projects.length} ${s.projects.length === 1 ? 'project' : 'projects'}</i><span>${esc(s.note)}</span></div>`).join('')}</div>`,
+  experience: () => `<h1>Experience</h1>${[['roles', 'Roles'], ['education', 'Education'], ['certifications', 'Certifications']].map(([t, n]) => `<h2>${n}</h2>${rows(D.log.filter((e) => e.tab === t)).replace('class="rows"', 'class="rows" style="margin-top:6px"')}`).join('')}`,
+  resume: () => `<h1>Résumé</h1><p class="lead">${esc(D.me.line)}</p><div class="acts"><button class="btn main">Download PDF</button><button class="btn">Print</button></div><h2>Education</h2>${rows(D.log.filter((e) => e.tab === 'education').slice(0, 1))}<h2>Selected projects</h2><div class="rows" style="margin-top:6px">${D.projects.map((p, i) => `<button class="row" ${go('projects', i)}><b>${esc(p.title)}</b><i>${p.year}</i><span>${esc(p.stack.join(', '))}</span></button>`).join('')}</div>`,
+  contact: () => `<h1>Contact</h1><p class="big">${esc(D.me.email)}</p><div class="acts"><button class="btn main">Copy email</button>${D.links.map((l) => `<button class="btn">${esc(l.label)}</button>`).join('')}</div>${facts({ 'Based in': D.me.location })}`,
+};
+const BG = () => { const one = { projects: 'project', albums: 'album', manga: 'volume' }; return !S.page ? 'cabin' : S.item !== null ? one[S.page] : S.page; };
+const words = (cls = '') => MENU.map(([id, n, c]) => `<button ${go(id)} class="${S.page === id ? 'now' : ''}" ${S.page === id ? 'aria-current="page"' : ''}><span class="${cls}">${n}</span>${c ? `<span class="count">${c}</span>` : ''}</button>`).join('');
+
+$('#stage').innerHTML = `<img class="bg on" alt=""><img class="bg" alt=""><div class="hero"><h1>${D.me.name.replace(' ', '<br>')}</h1><b>${D.me.role}</b><p>${D.me.line}</p><button class="ship">View ship</button></div>
+<div class="home"><button ${go('')}>Varad More</button><button ${go('')}>Cabin</button></div><div class="surface"></div><nav class="menu" aria-label="Main"></nav><section class="page"></section><div class="all"></div><nav class="phonebar" aria-label="Main"></nav>`;
+function measure() {
+  const W = $('#stage').clientWidth, H = $('#stage').clientHeight, st = document.body.style, img = phone ? [390, 844, 246, 330, 86] : [1440, 900, 890, 287, 143];
+  const k = Math.max(W / img[0], H / img[1]), ox = phone ? (W - img[0] * k) / 2 : 0, oy = (H - img[1] * k) / 2;
+  st.setProperty('--hx', `${img[2] * k + ox}px`); st.setProperty('--hy', `${img[3] * k + oy}px`); st.setProperty('--hs', img[4] * k / 1500);
+  st.setProperty('--px', phone ? `${W / 2}px` : `${W - 862 + 1500}px`); st.setProperty('--py', phone ? `${H * 0.385 + 1500}px` : `${H / 2}px`);
+  $('#phone').style.setProperty('--k', Math.min(1, (innerHeight - 44 - 20) / 864));
+}
+let front = 0, shown = '';
+function draw() {
+  const l = list(), it = S.item !== null && l ? l[S.item] : null; if (it) S.seen.add(S.page + S.item);
+  document.body.className = [S.v, S.page && 'open', it && 'item', ready && 'go'].filter(Boolean).join(' ');
+  const i = MENU.findIndex((m) => m[0] === S.page); document.body.style.setProperty('--i', i);
+  $('.menu').innerHTML = words() + `<i class="bead"></i>` + (it ? `<span class="ends"><button ${go(S.page, (S.item + l.length - 1) % l.length)}>Previous</button><button ${go(S.page, (S.item + 1) % l.length)}>Next</button></span>` : '');
+  if (S.page) $('.page').innerHTML = `<div class="crumb">${it ? `<button ${go(S.page)}>All ${MENU[i][1].toLowerCase()}</button>` : '<span></span>'}<button ${go(it ? S.page : '')}>Close</button></div>` + VIEW[S.page](it);
+  $('.phonebar').innerHTML = MENU.slice(0, 3).map(([id, n]) => `<button ${go(id)} class="${S.page === id ? 'now' : ''}">${n}</button>`).join('') + '<button data-all>All</button>';
+  $('.all').innerHTML = words('dots-type');
+  const n = BG(), wide = phone && !['cabin', 'projects', 'albums', 'album', 'contact'].includes(n), key = (phone && !wide ? 'm-' : 'd-') + n;
+  if (key !== shown) { const im = document.querySelectorAll('.bg'), nx = im[1 - front]; nx.src = `bg/${key}.jpg`; nx.classList.toggle('wide-src', wide); nx.decode().catch(() => {}).then(() => { im[front].classList.remove('on'); nx.classList.add('on'); front = 1 - front; }); shown = key; }
+  $('#chooser').innerHTML = Object.entries(NAMES).map(([k, [t]]) => `<button data-v="${k}" aria-pressed="${S.v === k}">${k}. ${t}</button>`).join('') + `<span>${NAMES[S.v][1]}</span><i class="sp"></i><button data-phone aria-pressed="${$('#phone').classList.contains('on')}">Phone</button>`;
+}
+let ready = false; measure(); draw(); requestAnimationFrame(() => requestAnimationFrame(() => { ready = true; document.body.classList.add('go'); }));
+addEventListener('resize', measure);
+const nav = (p, i) => { const same = p === S.page && i === S.item; S.page = p || null; S.item = i; S.side = 'Front'; $('.all').classList.remove('on'); draw(); if (!same) $('.page').scrollTop = 0; };
+addEventListener('click', (e) => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.go !== undefined) { const [p, i] = t.dataset.go.split('|'); nav(p, i === '' ? null : +i); }
+  else if (t.dataset.v) { S.v = t.dataset.v; draw(); phoneView(); }
+  else if ('phone' in t.dataset) { $('#phone').classList.toggle('on'); draw(); phoneView(); }
+  else if ('all' in t.dataset) $('.all').classList.toggle('on');
+  else if (t.dataset.side) { S.side = t.dataset.side; draw(); }
+});
+function phoneView() { const p = $('#phone'); p.innerHTML = p.classList.contains('on') ? `<iframe title="Phone preview" src="?v=${S.v}${S.page ? `&page=${S.page}` : ''}${S.item !== null ? `&item=${S.item}` : ''}"></iframe>` : ''; }
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.page) S.item !== null ? nav(S.page, null) : nav('', null); });
+</script>
+</body>
+</html>
