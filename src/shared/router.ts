@@ -5,7 +5,7 @@ import { visited } from './store';
 
 const PAGES: Record<string, StationId> = {
   '': 'cabin', projects: 'projects', log: 'log', about: 'about', resume: 'about',
-  albums: 'albums', manga: 'manga', playlist: 'playlist', contact: 'contact', tray: 'tray', guide: 'guide',
+  albums: 'albums', manga: 'manga', playlist: 'playlist', contact: 'contact', rocky: 'rocky', tray: 'tray', guide: 'guide',
 };
 export function parse(pathname: string): Route {
   const [page = '', param] = pathname.replace(/^\/+|\/+$/g, '').split('/');

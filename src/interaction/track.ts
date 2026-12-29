@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { effect } from '@preact/signals';
 import type { Stage } from '../shared/contract';
-import { named } from '../shared/store';
+import { attention, named } from '../shared/store';
 import { route } from '../shared/router';
 import { STATIONS, boxOf, type ObjectId } from '../shared/stations';
 import { NAMES, els, focus, live } from './Hotspots';
@@ -28,6 +28,13 @@ export function track(stage: Stage): () => void {
 
   const stop = stage.onFrame((dt) => {
     if (route.peek().station !== 'cabin' || !els.size) return;
+    const rocky = document.getElementById('rocky-name');
+    if (rocky && (attention.peek() === 'rocky' || document.activeElement === rocky)) {
+      p.fromArray(STATIONS.rocky.anchor).project(camera);
+      const x = THREE.MathUtils.clamp((p.x * 0.5 + 0.5) * W, 58, W - 58);
+      const y = THREE.MathUtils.clamp((0.5 - p.y * 0.5) * H, 44, H - 20);
+      rocky.style.transform = `translate(${x}px,${y}px) translate(-50%, -100%)`;
+    }
     clock += dt;
     if (clock > 0.2) {
       clock = 0;

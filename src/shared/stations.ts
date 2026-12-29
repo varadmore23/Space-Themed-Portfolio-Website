@@ -94,8 +94,8 @@ export const STATIONS: Record<StationId, Station> = {
     phone: { pos: [ring[0] + 0.06, ring[1] + 0.06, ring[2] + 0.74], look: [ring[0], ring[1] - 0.01, ring[2]], fov: 32, fovX: 32 },
   },
   log: {
-    id: 'log', label: 'Experience', href: '/log', side: 'above', objects: ['log'],
-    anchor: near('log', 0.1, 0.03, -0.1),
+    id: 'log', label: 'Experience', href: '/log', side: 'below', objects: ['log'],
+    anchor: near('log', 0.08, 0.02, 0.09),
     wide: { pos: near('log', -0.02, 0.62, 0.46), look: near('log', -0.02, 0.02, -0.02), fov: 34, fovX: 40 },
     phone: { pos: near('log', -0.02, 0.6, 0.4), look: near('log', -0.015, 0.02, 0), fov: 32, fovX: 40 },
   },
@@ -130,6 +130,12 @@ export const STATIONS: Record<StationId, Station> = {
     phone: { pos: near('console', -0.06, 0.42, 0.48), look: near('console', 0, 0.04, 0), fov: 28, fovX: 36 },
   },
   // close-ups without a page beside them, so the object has the whole screen
+  rocky: {
+    id: 'rocky', label: 'Rocky', href: '/rocky', side: 'above', objects: ['rocky'],
+    anchor: near('rocky', 0, 0.11),
+    wide: { pos: near('rocky', -0.027, 0.255, 0.458), look: near('rocky', 0, 0.071), fov: 35, fovX: 45 },
+    phone: { pos: near('rocky', -0.03, 0.28, 0.52), look: near('rocky', 0, 0.079), fov: 32, fovX: 39 },
+  },
   tray: {
     id: 'tray', label: 'Side tray', href: '/tray', side: 'below', objects: ['tray'],
     anchor: near('tray', -0.03, 0.01, 0.13),
@@ -147,7 +153,7 @@ export const STATIONS: Record<StationId, Station> = {
 /** hotspot and tab order: work first, then the person, then what they enjoy */
 export const HOTSPOT_ORDER: readonly StationId[] = ['projects', 'log', 'about', 'albums', 'manga', 'playlist', 'contact', 'guide'];
 /** opened by a click on the object only: nothing on screen or in the menu names it */
-export const UNNAMED: readonly StationId[] = ['tray'];
+export const UNNAMED: readonly StationId[] = ['tray', 'rocky'];
 /** the résumé has no object of its own: its name hangs on the drawer it is filed in */
 export const RESUME_ANCHOR: V3 = near('cabinet', 0.02, 0.0, 0.17);
 export const LAYOUT = layout;

@@ -69,6 +69,7 @@ export function pageTitle(r: Route): string {
       case 'manga': return c.manga.find((m) => m.id === r.param)?.title ?? 'Manga';
       case 'playlist': return c.playlist ? `Playlist, ${c.playlist.title}` : 'Playlist';
       case 'contact': return 'Contact';
+      case 'rocky': return 'Rocky';
       case 'tray': return 'On the desk';
       case 'guide': return 'Guide';
       default: return 'Page not found';

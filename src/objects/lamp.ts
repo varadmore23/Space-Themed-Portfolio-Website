@@ -25,6 +25,7 @@ export const STOPS: Record<Exclude<StationId, 'cabin'>, Stop> = {
   manga: { head: [-0.92, 1.2, 0.02], aim: [o.shelf.pos[0], 0.86, o.shelf.pos[2] + 0.06], lux: 12 },
   playlist: { head: [-0.16, 1.36, -0.12], aim: [o.webb.pos[0], 0.86, o.webb.pos[2] + 0.06], lux: 7, cone: 0.46 },
   contact: { head: [-0.18, 1.38, -0.34], aim: [o.console.pos[0], 0.78, o.console.pos[2]], lux: 17 },
+  rocky: { head: [-0.36, 1.3, 0.085], aim: [o.rocky.pos[0], 0.83, o.rocky.pos[2]], lux: 8.4, cone: 0.49 },
   tray: { head: [0.02, 1.38, 0.1], aim: [o.tray.pos[0] - 0.02, 0.77, o.tray.pos[2]], lux: 15, cone: 0.5 },
   guide: { head: [-0.52, 1.34, -0.24], aim: [o.chart.pos[0], 0.78, o.chart.pos[2]], lux: 8.5 },
 };

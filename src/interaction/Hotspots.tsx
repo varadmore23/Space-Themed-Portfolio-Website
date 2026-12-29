@@ -57,6 +57,9 @@ export function Hotspots() {
           <span class="hotspot-label"><span class="hotspot-name">{s.label}</span><span class="hotspot-note">{s.note}</span></span>
         </a>
       ))}
+      <a id="rocky-name" href="/rocky" class="desk-name rocky-name"
+        data-lit={attention.value === 'rocky' || undefined}
+        onFocus={() => reveal(STATIONS.rocky.anchor)}>Rocky</a>
     </nav>
   );
 }

@@ -7,7 +7,8 @@ import { cabinet } from './cabinet';
 import { chart } from './chartSheet';
 import { consoleKey } from './console';
 import { sounds } from './sounds';
+import { rocky } from './rocky';
 import { tray } from './tray';
 import { proxies } from './proxies';
 
-export const objectModules: StageModule[] = [lamp, finder, log, badge, cabinet, chart, consoleKey, tray, proxies, sounds];
+export const objectModules: StageModule[] = [lamp, finder, log, badge, cabinet, chart, consoleKey, tray, rocky, proxies, sounds];

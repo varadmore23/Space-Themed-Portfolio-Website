@@ -10,6 +10,8 @@ export type SceneStatus = 'loading' | 'ready' | 'still' | 'failed';
 /** 'still' = visitor chose the still view or WebGL is missing; 'failed' = load error, offer retry */
 export const sceneStatus = signal<SceneStatus>('loading');
 
+export const rockyGreeting = signal(0);
+export const rockyWords = signal(0);
 export const indexOpen = signal(false);
 
 /** star finder: slug under the viewer */

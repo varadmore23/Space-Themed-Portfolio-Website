@@ -1,5 +1,14 @@
 {
   "sounds": {
+    "amaze": {
+      "prompt": "Amaze, amaze, amaze! User-supplied rocky-amaze-amaze-amaze.mp3",
+      "seconds": 1.176,
+      "takes": 1,
+      "gain": 1.65,
+      "lazy": true,
+      "loop": false,
+      "files": ["amaze.mp3"]
+    },
     "key": {
       "prompt": "Close-up recording of one press and release of a heavy mechanical push button on an old metal radio console, dry, solid click, no reverb, no beep",
       "seconds": 0.6,

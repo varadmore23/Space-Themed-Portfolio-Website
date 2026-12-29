@@ -47,7 +47,7 @@ export interface SiteContent {
 }
 
 /* ---------- stations and routes ---------- */
-export type StationId = 'cabin' | 'projects' | 'log' | 'about' | 'albums' | 'manga' | 'playlist' | 'contact' | 'tray' | 'guide';
+export type StationId = 'cabin' | 'projects' | 'log' | 'about' | 'albums' | 'manga' | 'playlist' | 'contact' | 'rocky' | 'tray' | 'guide';
 /**
  * /                         cabin
  * /projects  /projects/:slug
@@ -55,7 +55,7 @@ export type StationId = 'cabin' | 'projects' | 'log' | 'about' | 'albums' | 'man
  * /about  /resume
  * /albums  /albums/:id
  * /manga   /manga/:id
- * /playlist  /contact  /tray  /guide
+ * /playlist  /contact  /tray  /rocky  /guide
  */
 export interface Route { path: string; station: StationId; page: string; param?: string }
 

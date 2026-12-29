@@ -196,7 +196,7 @@ function View() {
     case 'contact': if (has.contact) return <ContactPage />; break;
     case 'albums': case 'manga': case 'playlist':
       if (has[r.page]) return <CollectionView key={r.page} page={r.page} param={r.param} />; break;
-    case 'tray': return <CloseUp />;
+    case 'rocky': case 'tray': return <CloseUp rocky={r.page === 'rocky'} />;
     case 'guide': return <GuidePage entries={GUIDE} />;
   }
   return <MissingPage path={r.path} />;
@@ -263,7 +263,7 @@ function App() {
     <div class={`shell on-${r.page}${isStill.value ? ' is-still' : ''}`} style={{ '--free-w': `${freeArea.value.w * 100}vw` }}>
       <Backdrop />
       <Hotspots />
-      <Horizon open={!/^(home|tray)$/.test(r.page)} outside={!aboard.value} />
+      <Horizon open={!/^(home|tray|rocky)$/.test(r.page)} outside={!aboard.value} />
       <Header />
       <Corner />
       <View />

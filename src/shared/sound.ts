@@ -6,7 +6,7 @@ import { signal } from '@preact/signals';
 import list from './sounds.json';
 
 export type SoundName = keyof typeof list.sounds;
-interface Entry { files: string[]; gain: number }
+interface Entry { files: string[]; gain: number; lazy?: boolean }
 const all = list.sounds as unknown as Record<SoundName, Entry>;
 
 const KEPT = 'listening-post-sound';
@@ -35,17 +35,20 @@ function load(file: string): Promise<AudioBuffer | null> {
   if (!p) { p = fetch(`/sounds/${file}`).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status))))).then((b) => ctx!.decodeAudioData(b)).catch(() => null); loaded.set(file, p); }
   return p;
 }
-// the first press fetches everything, so the sound it causes is only a moment behind
-const files = Object.values(all).flatMap((e) => e.files);
+// the first press fetches common sounds, so the sound it causes is only a moment behind
+const files = Object.values(all).filter((e) => !e.lazy).flatMap((e) => e.files);
 if (typeof addEventListener === 'function' && files.length) {
   const first = () => { removeEventListener('pointerdown', first, true); removeEventListener('keydown', first, true); if (soundOn.peek() && ready()) for (const f of files) void load(f); };
   addEventListener('pointerdown', first, true); addEventListener('keydown', first, true);
 }
 
-export interface Play { gain?: number; /** 1 is as recorded */ rate?: number; /** seconds from now */ wait?: number; loop?: boolean; /** seconds into the recording */ from?: number }
+export interface Play { gain?: number; /** 1 is as recorded */ rate?: number; /** seconds from now */ wait?: number; loop?: boolean; /** seconds into the recording */ from?: number;
+  /** Fired after decoding with the actual Web Audio start time, including any requested wait. */
+  onScheduled?: (context: BaseAudioContext, start: number) => void;
+}
 const nothing = () => {};
 /** Returns a function that fades the sound out. */
-export function sound(name: SoundName, { gain = 1, rate = 1, wait = 0, loop = false, from = 0 }: Play = {}): () => void {
+export function sound(name: SoundName, { gain = 1, rate = 1, wait = 0, loop = false, from = 0, onScheduled }: Play = {}): () => void {
   const e = all[name];
   // browsers allow no sound before a press, and nobody expects one
   if (!soundOn.peek() || !e.files.length || !navigator.userActivation?.hasBeenActive || document.hidden || !ready()) return nothing;
@@ -54,9 +57,11 @@ export function sound(name: SoundName, { gain = 1, rate = 1, wait = 0, loop = fa
   const asked = performance.now(); let g: GainNode | null = null, s: AudioBufferSourceNode | null = null, ended = false;
   void load(e.files[i]).then((b) => {
     // a click that arrives late is worse than none
-    if (!b || ended || (!loop && performance.now() - asked > 600)) return;
+    if (!b || ended || !soundOn.peek() || document.hidden || (!e.lazy && !loop && performance.now() - asked > 600)) return;
     s = ctx!.createBufferSource(); g = ctx!.createGain(); s.buffer = b; s.loop = loop; s.playbackRate.value = rate; g.gain.value = e.gain * gain;
-    s.connect(g).connect(out!); s.start(ctx!.currentTime + wait, from); playing.add(s); s.onended = () => playing.delete(s!);
+    const start = ctx!.currentTime + wait;
+    s.connect(g).connect(out!); s.start(start, from); playing.add(s); s.onended = () => playing.delete(s!);
+    onScheduled?.(ctx!, start);
   });
   return () => { ended = true; if (!s || !g || !ctx) return; const t = ctx.currentTime; g.gain.setTargetAtTime(0, t, 0.05); try { s.stop(t + 0.3); } catch { /* already over */ } };
 }

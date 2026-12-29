@@ -20,6 +20,7 @@ export function createShadowWatch(scene: THREE.Scene, light: THREE.Light & { sha
       const m = o as THREE.Mesh;
       if (!m.isMesh || !m.castShadow) return;
       put(m.id);
+      if (m instanceof THREE.InstancedMesh) put(m.instanceMatrix.version);
       // baked furniture never moves
       if (m.matrixAutoUpdate) { if (m.userData.round) axis(m, m.userData.round); else place(m); }
       put(((m.geometry.attributes.position as THREE.BufferAttribute | undefined)?.version ?? 0)); // a sheet being folded

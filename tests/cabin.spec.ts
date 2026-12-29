@@ -450,6 +450,56 @@ test.describe('things on the desk without a name', () => {
   const angles = (page: Page) => page.evaluate(() => [0, 1, 2, 3, 4].map((i) => window.__cabin.stage.scene.getObjectByName(`cradle_${i}`)!.rotation.z));
   test.beforeEach(({ page }) => page.setViewportSize({ width: 1440, height: 900 }));
 
+  test('Rocky zooms in, moves and replays the greeting without another download', async ({ page }) => {
+    const clips: string[] = [];
+    page.on('response', (r) => { if (r.url().endsWith('/sounds/amaze.mp3')) clips.push(String(r.status())); });
+    await page.addInitScript(() => {
+      const start = AudioBufferSourceNode.prototype.start;
+      AudioBufferSourceNode.prototype.start = function (...args) {
+        if (!this.loop && Math.abs((this.buffer?.duration ?? 0) - 1.176) < 0.025) {
+          const data = document.documentElement.dataset;
+          data.plays = String(Number(data.plays ?? 0) + 1);
+        }
+        return start.apply(this, args);
+      };
+    });
+    await ready(page); await settle(page);
+    const home = await eye(page), p = await px(page, 'rocky_shell');
+    expect(clips).toEqual([]);
+    await page.mouse.click(p.x, p.y);
+    await expect(page).toHaveURL(/\/rocky$/);
+    await expect(page.locator('html')).toHaveAttribute('data-plays', '1');
+    await settle(page, 1600);
+    expect(dist(home, await eye(page))).toBeGreaterThan(0.8);
+    const before = await px(page, 'rocky_shell');
+    await expect.poll(async () => Math.abs((await px(page, 'rocky_shell')).x - before.x)).toBeGreaterThan(5);
+    const replay = page.getByRole('button', { name: 'Replay Amaze! Amaze! Amaze!' });
+    await page.mouse.move(4, 400);
+    await expect(replay).toHaveCSS('opacity', '0');
+    const shell = await px(page, 'rocky_shell');
+    await page.mouse.move(shell.x, shell.y);
+    await expect(replay).toHaveCSS('opacity', '0');
+    await expect(replay).toHaveCSS('background-image', 'none');
+    // Capture even the short beats between Playwright's polling intervals.
+    const beats = replay.evaluate(el => new Promise<number[]>(resolve => {
+      const seen: number[] = [];
+      const observer = new MutationObserver(() => {
+        const count = el.querySelectorAll('[data-spoken]').length;
+        if (count && getComputedStyle(el.querySelectorAll('.rocky-bang')[count - 1]).animationName !== 'rocky-accent') return;
+        seen.push(count);
+        if (!count) { observer.disconnect(); resolve(seen); }
+      });
+      observer.observe(el, { subtree: true, attributeFilter: ['data-spoken'] });
+    }));
+    await page.mouse.click(shell.x, shell.y);
+    await expect(page.locator('html')).toHaveAttribute('data-plays', '2');
+    expect(await beats).toEqual([1, 2, 3, 0]);
+    await expect(replay).toHaveCSS('opacity', '0');
+    expect(clips).toEqual(['200']);
+    await page.keyboard.press('Escape');
+    await expect(page).toHaveURL(/\/\?inside$/);
+  });
+
   test('a click on the tray goes to it, and there is nothing else on the desk', async ({ page }) => {
     await ready(page); await settle(page, 1200);
     expect(await page.evaluate(() => !!window.__cabin.stage.scene.getObjectByName('probe'))).toBe(false);
