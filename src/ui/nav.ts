@@ -77,5 +77,5 @@ export function pageTitle(r: Route): string {
   };
   const t = find();
   if (t === null) return `${name}, résumé`;
-  return t ? `${t} | ${name}` : c.identity.role ? `${name}, ${c.identity.role.toLowerCase()}` : name;
+  return t ? `${t} | ${name} Portfolio` : `${name} Portfolio`;
 }

@@ -1,6 +1,6 @@
-# The Listening Post
+# Varad More Portfolio
 
-I'm Varad More, a data analyst and computer engineering student in Mumbai. My portfolio lives in a cabin orbiting a black hole. The star finder holds nine projects, the flight log tracks my experience, and the radio has my contact details.
+I'm Varad More, a data analyst and computer engineering student in Mumbai. My portfolio lives in The Listening Post, a cabin orbiting a black hole. The star finder holds nine projects, the flight log tracks my experience, and the radio has my contact details.
 
 ![The cabin with the star finder, Rocky, flight log, record crate and radio beneath the black hole](docs/screenshots/03-cabin.png)
 

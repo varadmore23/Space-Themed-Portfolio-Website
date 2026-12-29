@@ -57,7 +57,8 @@ for (const size of SIZES) {
         const h1 = page.locator('h1:visible');
         await expect(h1).toHaveCount(1);
         await expect(h1).toHaveText(r.has);
-        await expect(page).not.toHaveTitle('Portfolio');
+        if (r.path === '/') await expect(page).toHaveTitle(`${content.name} Portfolio`);
+        else await expect(page).not.toHaveTitle('Portfolio');
         if (r.path !== '/' && r.path !== '/nowhere') {
           // the title has to tell two tabs apart
           const words = (await h1.innerText()).toLowerCase().match(/[\p{L}]{3,}/gu) ?? [];
