@@ -26,6 +26,24 @@ const listen = (page: Page) => page.addInitScript(() => {
 const known = new Set(routes.map((r) => r.path));
 const PLAYBACK = /\b(play|pause|stop|resume playback|now playing|listen now|shuffle|skip track|next track|previous track|volume (up|down))\b/i;
 
+test('the mobile title clears the corner controls outside and inside the ship', async ({ page }) => {
+  await still(page);
+  for (const path of ['/', '/?inside']) {
+    await page.goto(path);
+    await page.locator('.hero h1').waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    for (const [width, height] of [[320, 568], [375, 667], [390, 844], [430, 932], [500, 320], [844, 390], [820, 1180]]) {
+      await page.setViewportSize({ width, height });
+      const clear = await page.evaluate(() => {
+        const title = document.querySelector('.hero h1')!.getBoundingClientRect();
+        const controls = document.querySelector('.corner')!.getBoundingClientRect();
+        return title.top >= controls.bottom || title.right <= controls.left;
+      });
+      expect(clear, `${path} at ${width} × ${height}`).toBe(true);
+    }
+  }
+});
+
 for (const size of SIZES) {
   test.describe(size.name, () => {
     test.use({ viewport: { width: size.width, height: size.height } });

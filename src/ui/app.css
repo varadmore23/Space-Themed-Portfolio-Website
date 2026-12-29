@@ -64,8 +64,9 @@
   .skip { top: 0.7rem; }
   .corner { top: calc(0.7rem + env(safe-area-inset-top, 0px)); }
 
-  .hero { top: calc(1.5rem + env(safe-area-inset-top, 0px)); right: var(--edge); bottom: calc(var(--safe-b) + 1.25rem); width: auto; display: flex; flex-direction: column; justify-content: space-between; }
-  .hero h1 { font-size: clamp(2.5rem, 14.6vw, 6rem); }
+  /* Leave the first row to Menu and, once aboard, View ship. */
+  .hero { top: calc(4.4rem + env(safe-area-inset-top, 0px)); right: var(--edge); bottom: calc(var(--safe-b) + 1.25rem); width: auto; display: flex; flex-direction: column; justify-content: space-between; }
+  .hero h1 { font-size: clamp(2.5rem, 13vw, 4.5rem); }
   .hero-role { margin-top: 0.5rem; }
   .hero-line { max-width: 21em; font-size: var(--t-1); }
   .hero-go { margin: 0; text-shadow: none; }
@@ -81,10 +82,13 @@
 }
 @media (max-width: 899.98px) and (max-height: 480px) and (orientation: landscape) {
   .hero-line { display: none; }
-  .hero { top: 1rem; }
   .hero h1 { font-size: 2.25rem; }
   .menu { --oy: 50vh; }
   .menu-in { inset: 0 0 0 auto; width: var(--panel-w); padding: 0.75rem var(--pad) 1rem calc(var(--bow) + 1rem); }
+}
+@media (min-width: 500px) and (max-width: 899.98px) and (max-height: 480px) {
+  .hero { top: calc(1rem + env(safe-area-inset-top, 0px)); }
+  .hero h1 { max-width: calc(100% - 14rem); }
 }
 @media (min-width: 900px) and (max-height: 760px) {
   .hero { top: 1.5rem; }
